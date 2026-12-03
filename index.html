@@ -1882,7 +1882,7 @@
     </div>
   </section>
 
-  <section id="builds" class="sec sec-alt">
+  <section id="builds" class="sec sec-alt" style="display:none;">
     <div class="container">
       <div class="sec-head">
         <span class="sec-tag">// SELECTED ORIGINALS</span>
@@ -1890,12 +1890,6 @@
         <p class="sec-desc" id="projectsDescription">A live project from my journey in web development.</p>
       </div>
       <div class="services-grid" id="projectsGrid">
-        <article class="srv-card">
-          <span class="srv-code">ORIGINAL · 01</span>
-          <h4>Link-in-Bio Website</h4>
-          <p>A compact hub for my online profiles, Pinku Digital Point and other useful links.</p>
-          <a class="btn btn-secondary" href="https://purandar-sahu.github.io/Link-In-Bio-PurandarSahu/" target="_blank" rel="noopener noreferrer" style="margin-top:16px;">View project ↗</a>
-        </article>
       </div>
     </div>
   </section>
@@ -2788,8 +2782,10 @@ ${message}`;
           const url = String(item?.url || "").trim().toLowerCase();
           return title !== "personal portfolio"
             && title !== "github image url converter"
+            && title !== "link-in-bio website"
             && url !== "converter.html"
-            && url !== "./converter.html";
+            && url !== "./converter.html"
+            && !url.includes("link-in-bio-purandarsahu");
         })
       : items;
     const cards = visibleItems.map((item, index) => {
@@ -2816,9 +2812,13 @@ ${message}`;
       return card;
     });
     container.replaceChildren(...cards);
-  }
+    if (kind === "projects") {
+      const section = container.closest("#builds");
+      if (section) section.style.display = cards.length ? "" : "none";
+    }
+    }
 
-  function renderEducation(items) {
+    function renderEducation(items) {
     const container = document.getElementById("educationGrid");
     if (!container || !Array.isArray(items)) return;
     const cards = items.map((item) => {
