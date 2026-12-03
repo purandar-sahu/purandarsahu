@@ -29,7 +29,7 @@
     "photo": "profile.jpg"
   },
   "projectHeading": "Things I have built",
-  "projectDescription": "A live project from my journey in web development.",
+  "projectDescription": "Original projects and tools will be added here as they are completed.",
   "educationHeading": "Education journey & resilience",
   "educationDescription": "A transparent year-by-year record of my schooling—from primary classrooms to completing Senior Secondary through NIOS while working independently.",
   "linksHeading": "Official profiles, projects & WhatsApp groups",
@@ -78,14 +78,7 @@
       "description": "Building real customer experience today to establish a Pvt. Ltd. company in the future."
     }
   ],
-  "projects": [
-    {
-      "title": "Link-in-Bio Website",
-      "description": "A compact hub for my online profiles, Pinku Digital Point and other useful links.",
-      "url": "https://purandar-sahu.github.io/Link-In-Bio-PurandarSahu/",
-      "button": "View project ↗"
-    }
-  ],
+  "projects": [],
   "business": {
     "title": "Pinku Digital Point",
     "description": "My independent digital service center in Paikmal, Odisha — turning everyday online and government portal processes into fast, transparent, and reliable support for local citizens and students.",
