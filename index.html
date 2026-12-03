@@ -1887,23 +1887,11 @@
       <div class="sec-head">
         <span class="sec-tag">// SELECTED ORIGINALS</span>
         <h2 class="sec-title" id="projectsTitle">Things I have built</h2>
-        <p class="sec-desc" id="projectsDescription">A few real projects from my journey in web development and digital services.</p>
+        <p class="sec-desc" id="projectsDescription">A live project from my journey in web development.</p>
       </div>
       <div class="services-grid" id="projectsGrid">
         <article class="srv-card">
           <span class="srv-code">ORIGINAL · 01</span>
-          <h4>Personal Portfolio</h4>
-          <p>This website: my story, work at Pinku Digital Point, education, milestones and ways to connect.</p>
-          <a class="btn btn-secondary" href="#home" style="margin-top:16px;">Explore this site ↗</a>
-        </article>
-        <article class="srv-card">
-          <span class="srv-code">ORIGINAL · 02</span>
-          <h4>GitHub Image URL Converter</h4>
-          <p>A small mobile-friendly tool that converts GitHub file links to direct image URLs and checks the preview.</p>
-          <a class="btn btn-secondary" href="converter.html" style="margin-top:16px;">Open the tool ↗</a>
-        </article>
-        <article class="srv-card">
-          <span class="srv-code">ORIGINAL · 03</span>
           <h4>Link-in-Bio Website</h4>
           <p>A compact hub for my online profiles, Pinku Digital Point and other useful links.</p>
           <a class="btn btn-secondary" href="https://purandar-sahu.github.io/Link-In-Bio-PurandarSahu/" target="_blank" rel="noopener noreferrer" style="margin-top:16px;">View project ↗</a>
@@ -2794,7 +2782,17 @@ ${message}`;
   function renderCards(containerId, items, kind) {
     const container = document.getElementById(containerId);
     if (!container || !Array.isArray(items)) return;
-    const cards = items.map((item, index) => {
+    const visibleItems = kind === "projects"
+      ? items.filter((item) => {
+          const title = String(item?.title || "").trim().toLowerCase();
+          const url = String(item?.url || "").trim().toLowerCase();
+          return title !== "personal portfolio"
+            && title !== "github image url converter"
+            && url !== "converter.html"
+            && url !== "./converter.html";
+        })
+      : items;
+    const cards = visibleItems.map((item, index) => {
       const card = document.createElement("article");
       card.className = kind === "highlights" ? "pillar-box" : "srv-card";
       if (kind === "projects") {
