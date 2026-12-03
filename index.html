@@ -2816,9 +2816,9 @@ ${message}`;
       const section = container.closest("#builds");
       if (section) section.style.display = cards.length ? "" : "none";
     }
-    }
+  }
 
-    function renderEducation(items) {
+  function renderEducation(items) {
     const container = document.getElementById("educationGrid");
     if (!container || !Array.isArray(items)) return;
     const cards = items.map((item) => {
