@@ -2815,6 +2815,14 @@ ${message}`;
     if (kind === "projects") {
       const section = container.closest("#builds");
       if (section) section.style.display = cards.length ? "" : "none";
+      const description = document.getElementById("projectsDescription");
+      if (description) {
+        description.textContent = cards.length === 1
+          ? "One live project is featured from my web development journey."
+          : cards.length > 1
+            ? `${cards.length} live projects are featured from my web development journey.`
+            : "";
+      }
     }
   }
 
