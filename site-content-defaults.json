@@ -29,7 +29,7 @@
     "photo": "profile.jpg"
   },
   "projectHeading": "Things I have built",
-  "projectDescription": "A few real projects from my journey in web development and digital services.",
+  "projectDescription": "A live project from my journey in web development.",
   "educationHeading": "Education journey & resilience",
   "educationDescription": "A transparent year-by-year record of my schooling—from primary classrooms to completing Senior Secondary through NIOS while working independently.",
   "linksHeading": "Official profiles, projects & WhatsApp groups",
@@ -79,18 +79,6 @@
     }
   ],
   "projects": [
-    {
-      "title": "Personal Portfolio",
-      "description": "This website: my story, work at Pinku Digital Point, education, milestones and ways to connect.",
-      "url": "#home",
-      "button": "Explore this site ↗"
-    },
-    {
-      "title": "GitHub Image URL Converter",
-      "description": "A small mobile-friendly tool that converts GitHub file links to direct image URLs and checks the preview.",
-      "url": "converter.html",
-      "button": "Open the tool ↗"
-    },
     {
       "title": "Link-in-Bio Website",
       "description": "A compact hub for my online profiles, Pinku Digital Point and other useful links.",
