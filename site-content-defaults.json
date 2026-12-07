@@ -227,5 +227,9 @@
       "url": "mailto:contact@purandarsahu.in",
       "action": "MAIL ↗"
     }
-  ]
+  ],
+  "visibility": {
+    "achievements": false,
+    "gallery": false
+  }
 }
