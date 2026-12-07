@@ -1720,8 +1720,8 @@
       <li><a href="#builds">My Builds</a></li>
       <li><a href="#digital-point">Pinku Digital Point</a></li>
       <li><a href="#education">Education</a></li>
-      <li><a href="#achievements">Achievements</a></li>
-      <li><a href="#gallery">Gallery</a></li>
+      <li data-nav-section="achievements" hidden><a href="#achievements">Achievements</a></li>
+      <li data-nav-section="gallery" hidden><a href="#gallery">Gallery</a></li>
       <li><a href="#vision">Pvt. Ltd. Goal</a></li>
       <li><a href="#links">All Links</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -2023,7 +2023,7 @@
   </section>
 
   <!-- 04. ACHIEVEMENTS, CERTIFICATES & COURSES -->
-  <section id="achievements" class="sec sec-alt">
+  <section id="achievements" class="sec sec-alt" hidden>
     <div class="container">
       <div class="sec-head">
         <span class="sec-tag">// 04. ACHIEVEMENTS, CERTIFICATES &amp; COURSES</span>
@@ -2045,7 +2045,7 @@
   </section>
 
   <!-- 05. PERSONAL PHOTO GALLERY -->
-  <section id="gallery" class="sec">
+  <section id="gallery" class="sec" hidden>
     <div class="container">
       <div class="sec-head">
         <span class="sec-tag">// 05. PHOTO GALLERY</span>
@@ -2881,6 +2881,14 @@ ${message}`;
     const business = content?.business || {};
     const vision = content?.vision || {};
     const copy = content?.copy || {};
+    const visibility = content?.visibility || {};
+    for (const sectionName of ["achievements","gallery"]) {
+      const enabled = visibility[sectionName] === true;
+      const section = document.getElementById(sectionName);
+      const navItem = document.querySelector(`[data-nav-section="${sectionName}"]`);
+      if (section) section.hidden = !enabled;
+      if (navItem) navItem.hidden = !enabled;
+    }
     const displayName = profile.fullName || "Purandar Sahu";
     const pageTitle = site.pageTitle || `${displayName} — The Journey`;
     const pageDescription = site.metaDescription || profile.summary || "";
