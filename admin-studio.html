@@ -58,6 +58,12 @@
             <div class="field full"><label>Social sharing image path or direct image URL</label><input data-field="site.shareImage"><small>Default: profile.jpg. Used when your site link is shared.</small></div>
           </div>
         </div>
+        <div class="editor-card"><h2>Public section visibility</h2><p class="panel-intro">Turn these sections on only when you have content ready. The changes apply to the public website after you save.</p>
+          <div class="form-grid">
+            <div class="field full"><label>Achievements &amp; certificates</label><label style="display:flex;align-items:center;gap:10px;font-weight:500"><input type="checkbox" data-field="visibility.achievements" style="width:20px;height:20px;padding:0;accent-color:var(--green)"><span>Show this section on the public website</span></label></div>
+            <div class="field full"><label>Photo gallery</label><label style="display:flex;align-items:center;gap:10px;font-weight:500"><input type="checkbox" data-field="visibility.gallery" style="width:20px;height:20px;padding:0;accent-color:var(--green)"><span>Show this section on the public website</span></label></div>
+          </div>
+        </div>
       </section>
 
       <section class="panel" data-panel="profile">
@@ -287,7 +293,7 @@
     function renderAllLists() { Object.keys(listConfig).forEach(renderList); }
     function populateEditor(content) {
       currentContent = copy(content);
-      document.querySelectorAll("[data-field]").forEach((input) => { input.value = getPath(currentContent,input.dataset.field) ?? ""; });
+      document.querySelectorAll("[data-field]").forEach((input) => { const value = getPath(currentContent,input.dataset.field); if (input.type === "checkbox") input.checked = Boolean(value); else input.value = value ?? ""; });
       const savedPhoto = currentContent.profile?.photo || "profile.jpg";
       document.getElementById("profilePhotoPath").value = savedPhoto.startsWith("data:image/") ? "Phone photo saved in Firebase" : savedPhoto;
       document.getElementById("profilePhotoStatus").textContent = savedPhoto.startsWith("data:image/") ? "A compressed phone photo is saved with your profile." : "For phone uploads, choose JPG, PNG, or WebP; it will be resized before saving.";
@@ -295,7 +301,7 @@
     }
     function collectEditor() {
       const next = copy(currentContent);
-      document.querySelectorAll("[data-field]").forEach((input) => setPath(next,input.dataset.field,input.value.trim()));
+      document.querySelectorAll("[data-field]").forEach((input) => setPath(next,input.dataset.field,input.type === "checkbox" ? input.checked : input.value.trim()));
       for (const path of Object.keys(listConfig)) {
         const container = document.querySelector(`[data-list="${path}"]`);
         const items = [...container.querySelectorAll(".repeat-card")].map((card) => {
